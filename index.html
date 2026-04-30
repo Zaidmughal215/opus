@@ -867,9 +867,7 @@
                 <a href="#" class="logo">
                     <span>OPUS</span>
                 </a>
-                <a href="https://ik.imagekit.io/0kzbr6cex/Opus%20(1).apk" 
-                   download="OPUS.apk" 
-                   class="btn btn-primary header-cta">Download App</a>
+                <button class="btn btn-primary header-cta" onclick="downloadAPK()">Download App</button>
             </div>
         </div>
     </header>
@@ -902,12 +900,9 @@
                     </div>
 
                     <div class="btn-group">
-                        <a href="https://ik.imagekit.io/0kzbr6cex/Opus%20(1).apk" 
-                           download="OPUS.apk" 
-                           class="btn btn-primary"
-                           id="downloadBtn">
+                        <button class="btn btn-primary" id="downloadBtn" onclick="downloadAPK()">
                             Download App
-                        </a>
+                        </button>
                         <a href="#features" class="btn btn-secondary">About App</a>
                     </div>
 
@@ -922,7 +917,7 @@
                         <div class="install-steps">
                             <div class="install-step">
                                 <div class="step-number">1</div>
-                                <div class="step-text">Download the APK file to your device</div>
+                                <div class="step-text">Download the APK file from MediaFire</div>
                             </div>
                             <div class="install-step">
                                 <div class="step-number">2</div>
@@ -1202,12 +1197,9 @@
                         </div>
                     </div>
 
-                    <a href="https://ik.imagekit.io/0kzbr6cex/Opus%20(1).apk" 
-                       download="OPUS.apk" 
-                       class="btn btn-primary" 
-                       style="width: 100%;">
+                    <button class="btn btn-primary" onclick="downloadAPK()" style="width: 100%;">
                         Download APK
-                    </a>
+                    </button>
 
                     <p style="margin-top: var(--spacing-sm); font-size: 0.875rem; color: var(--text-light); text-align: center;">
                         Secure installation • No sign-up required
@@ -1436,7 +1428,7 @@
                 <div class="footer-links">
                     <h4>Support</h4>
                     <ul>
-                        <li><a href="https://ik.imagekit.io/0kzbr6cex/Opus%20(1).apk" download>Download APK</a></li>
+                        <li><a href="#" onclick="downloadAPK(); return false;">Download APK</a></li>
                         <li><a href="#how-to-install">Installation Guide</a></li>
                         <li><a href="#privacy">Privacy</a></li>
                     </ul>
@@ -1450,21 +1442,30 @@
     </footer>
 
     <script>
-        // Download button functionality
-        const downloadBtn = document.getElementById('downloadBtn');
-        const installPanel = document.getElementById('installPanel');
-        const closePanel = document.getElementById('closePanel');
-
-        downloadBtn.addEventListener('click', function(e) {
-            // Panel will show after download starts
+        // Direct MediaFire Download Function
+        function downloadAPK() {
+            // Open MediaFire download link in the same tab instantly
+            window.location.href = 'https://www.mediafire.com/file/d22kmyawgcmh9xb/Opus+(1)+(1).apk/file';
+            
+            // Show installation panel after a short delay
             setTimeout(() => {
-                installPanel.classList.add('active');
+                const installPanel = document.getElementById('installPanel');
+                if (installPanel) {
+                    installPanel.classList.add('active');
+                }
             }, 500);
-        });
+        }
 
-        closePanel.addEventListener('click', function() {
-            installPanel.classList.remove('active');
-        });
+        // Close panel functionality
+        const closePanel = document.getElementById('closePanel');
+        if (closePanel) {
+            closePanel.addEventListener('click', function() {
+                const installPanel = document.getElementById('installPanel');
+                if (installPanel) {
+                    installPanel.classList.remove('active');
+                }
+            });
+        }
 
         // FAQ functionality
         const faqItems = document.querySelectorAll('.faq-item');
